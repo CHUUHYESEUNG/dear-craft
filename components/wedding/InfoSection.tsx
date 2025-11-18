@@ -30,33 +30,43 @@ export function InfoSection({ wedding }: InfoSectionProps) {
       </div>
 
       {/* 신랑신부 정보 */}
-      <div className="space-y-4 text-center">
+      <div className="space-y-6 text-center">
         <motion.h2
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="font-serif text-3xl font-bold text-gray-800"
+          className="font-serif text-5xl font-light tracking-wider text-gray-900 md:text-6xl"
         >
-          {wedding.groom_name} ♥ {wedding.bride_name}
+          {wedding.groom_name}
+          <span className="mx-4 text-pink-400">♥</span>
+          {wedding.bride_name}
         </motion.h2>
 
         {(wedding.groom_parents || wedding.bride_parents) && (
-          <div className="space-y-2 text-sm text-gray-600">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4 }}
+            className="space-y-1 text-sm font-light text-gray-500"
+          >
             {wedding.groom_parents && <p>{wedding.groom_parents}</p>}
             {wedding.bride_parents && <p>{wedding.bride_parents}</p>}
-          </div>
+          </motion.div>
         )}
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
-          className="space-y-2 pt-4"
+          className="space-y-3 pt-6"
         >
-          <p className="text-xl font-semibold text-gray-700">
-            {format(wedding.date, 'yyyy년 MM월 dd일 (EEE)', { locale: ko })}
+          <p className="font-serif text-3xl font-light tracking-wide text-gray-800">
+            {format(wedding.date, 'yyyy년 MM월 dd일', { locale: ko })}
           </p>
-          <p className="text-lg text-gray-600">{wedding.time}</p>
+          <p className="text-sm font-light uppercase tracking-widest text-gray-500">
+            {format(wedding.date, 'EEEE', { locale: ko })}
+          </p>
+          <p className="text-xl font-light text-gray-600">{wedding.time}</p>
         </motion.div>
       </div>
 

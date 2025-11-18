@@ -3,13 +3,13 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { AnimatePresence } from 'framer-motion';
-import { IntroScene } from '@/components/3d/IntroScene';
+import { PremiumIntro } from '@/components/intro/PremiumIntro';
 import { LoadingScreen } from '@/components/3d/LoadingScreen';
 import { InfoSection } from '@/components/wedding/InfoSection';
 import { Gallery } from '@/components/wedding/Gallery';
 import { AccountInfo } from '@/components/wedding/AccountInfo';
 import { Guestbook } from '@/components/wedding/Guestbook';
-import { PetalTap } from '@/components/games/PetalTap';
+import { PetalTapCanvas } from '@/components/games/PetalTapCanvas';
 import { useWeddingStore } from '@/lib/store';
 import { getWedding, getGuestbookEntries } from '@/lib/db';
 import { GuestbookEntry } from '@/lib/types';
@@ -107,11 +107,16 @@ export default function WeddingPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* 3D 인트로 */}
+      {/* 프리미엄 2D 인트로 */}
       <AnimatePresence>
         {show3DIntro && (
           <div className="fixed inset-0 z-50">
-            <IntroScene onComplete={() => setIntroComplete(true)} />
+            <PremiumIntro
+              groomName={wedding.groom_name}
+              brideName={wedding.bride_name}
+              mainImage={wedding.main_image}
+              onComplete={() => setIntroComplete(true)}
+            />
           </div>
         )}
       </AnimatePresence>
@@ -129,8 +134,8 @@ export default function WeddingPage() {
 
           {/* 게임 (활성화된 경우) */}
           {wedding.settings.enable_games && (
-            <div className="border-t border-gray-200">
-              <PetalTap />
+            <div className="border-t border-gray-100">
+              <PetalTapCanvas />
             </div>
           )}
 
